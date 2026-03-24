@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狗狗go · AI工具指南 & 注册服务</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111119;
+  --bg-card: #16161f;
+  --bg-card-hover: #1c1c28;
+  --accent: #00e5a0;
+  --accent-dim: #00e5a033;
+  --accent-glow: #00e5a066;
+  --text-primary: #e8e8ed;
+  --text-secondary: #8888a0;
+  --text-muted: #55556a;
+  --border: #2a2a3a;
+  --danger: #ff4d6a;
+  --blue: #4d8eff;
+  --purple: #a855f7;
+  --font-display: 'Space Mono', monospace;
+  --font-body: 'Noto Sans SC', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== GRID NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,229,160,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,160,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10,10,15,.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 500;
+  transition: color .3s;
+  letter-spacing: .5px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: .15;
+  pointer-events: none;
+}
+
+.hero-glow-1 {
+  top: -200px;
+  right: -100px;
+  background: var(--accent);
+}
+
+.hero-glow-2 {
+  bottom: -200px;
+  left: -100px;
+  background: var(--purple);
+}
+
+.hero-content {
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,229,160,.2);
+  border-radius: 100px;
+  font-size: .78rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 2rem;
+  letter-spacing: .5px;
+  animation: fadeUp .8s ease-out;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+h1 {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .8s ease-out .1s both;
+}
+
+h1 .highlight {
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+  animation: fadeUp .8s ease-out .2s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp .8s ease-out .3s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 700;
+  font-size: .9rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s;
+  box-shadow: 0 0 30px var(--accent-dim);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px var(--accent-glow);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: .9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: .75rem;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+
+.section-title {
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 600px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* ===== TUTORIAL SECTION ===== */
+#tutorial {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tutorial-step {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  transition: background .3s;
+}
+
+.tutorial-step:hover {
+  background: var(--bg-card-hover);
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  opacity: .6;
+}
+
+.step-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: .5rem;
+}
+
+.step-content {
+  color: var(--text-secondary);
+  font-size: .92rem;
+  line-height: 1.8;
+}
+
+.step-content code {
+  background: rgba(0,229,160,.1);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: .82rem;
+}
+
+.step-content a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+
+.step-content a:hover {
+  border-color: var(--blue);
+}
+
+.step-tip {
+  margin-top: .75rem;
+  padding: 10px 14px;
+  background: rgba(0,229,160,.05);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  font-size: .85rem;
+  color: var(--text-secondary);
+}
+
+.step-tip strong {
+  color: var(--accent);
+}
+
+.step-warning {
+  margin-top: .75rem;
+  padding: 10px 14px;
+  background: rgba(255,77,106,.05);
+  border-left: 3px solid var(--danger);
+  border-radius: 0 6px 6px 0;
+  font-size: .85rem;
+  color: var(--text-secondary);
+}
+
+.step-warning strong {
+  color: var(--danger);
+}
+
+/* ===== SERVICE SECTION ===== */
+#service {
+  background: var(--bg-secondary);
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 680px;
+}
+
+.service-header {
+  padding: 2.5rem 2.5rem 0;
+}
+
+.service-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(168,85,247,.15);
+  color: var(--purple);
+  font-size: .75rem;
+  font-weight: 600;
+  border-radius: 100px;
+  letter-spacing: .5px;
+  margin-bottom: 1rem;
+}
+
+.service-name {
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin-bottom: .75rem;
+}
+
+.service-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.price-unit {
+  color: var(--text-secondary);
+  font-size: .9rem;
+}
+
+.service-desc {
+  color: var(--text-secondary);
+  font-size: .92rem;
+  line-height: 1.8;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.service-features {
+  padding: 2rem 2.5rem;
+  display: grid;
+  gap: .75rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .9rem;
+  color: var(--text-secondary);
+}
+
+.feature-check {
+  width: 20px;
+  height: 20px;
+  background: rgba(0,229,160,.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: .7rem;
+}
+
+.service-cta {
+  padding: 0 2.5rem 2.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.qr-section {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 680px;
+}
+
+.qr-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  transition: all .3s;
+}
+
+.qr-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.qr-placeholder {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 1rem;
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: .8rem;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qr-placeholder svg {
+  width: 32px;
+  height: 32px;
+  opacity: .5;
+}
+
+.qr-label {
+  font-weight: 600;
+  font-size: .95rem;
+  margin-bottom: .25rem;
+}
+
+.qr-hint {
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
+/* ===== MORE TOOLS ===== */
+#tools {
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.tool-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-dim);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.4rem;
+}
+
+.tool-card h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: .5rem;
+}
+
+.tool-card p {
+  color: var(--text-secondary);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+.tool-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(77,142,255,.1);
+  color: var(--blue);
+  font-size: .7rem;
+  font-weight: 600;
+  border-radius: 100px;
+  margin-top: .75rem;
+}
+
+/* ===== ABOUT ===== */
+#about {
+  background: var(--bg-primary);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  font-size: .95rem;
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.about-text p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .25rem;
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-size: .78rem;
+  letter-spacing: .5px;
+}
+
+.about-contact {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.about-contact h3 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-dim);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-label {
+  font-size: .75rem;
+  color: var(--text-muted);
+  letter-spacing: .5px;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: .92rem;
+  color: var(--text-primary);
+}
+
+.contact-value a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-text {
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
+.footer-text a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+/* ===== FAQ ACCORDION ===== */
+.faq-list {
+  max-width: 680px;
+  margin-top: 2rem;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color .3s;
+}
+
+.faq-q:hover { color: var(--accent); }
+
+.faq-arrow {
+  font-size: .8rem;
+  transition: transform .3s;
+  color: var(--text-muted);
+}
+
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease, padding .4s ease;
+  color: var(--text-secondary);
+  font-size: .88rem;
+  line-height: 1.8;
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding-bottom: 1.25rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(10,10,15,.97);
+    backdrop-filter: blur(20px);
+    padding: 1.5rem 2rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .tutorial-step {
+    grid-template-columns: 44px 1fr;
+    padding: 1.75rem;
+    gap: 1rem;
+  }
+  
+  .step-number { font-size: 1.5rem; }
+  
+  .service-header,
+  .service-features,
+  .service-cta {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .hero { padding: 5rem 1.5rem 3rem; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      狗狗go
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tutorial">注册教程</a></li>
+      <li><a href="#service">代注册服务</a></li>
+      <li><a href="#tools">更多工具</a></li>
+      <li><a href="#about">关于我</a></li>
+    </ul>
+    <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ 小红书同名博主「狗狗go」</div>
+    <h1>AI 工具用不上？<br>我帮你<span class="highlight">从零搞定</span></h1>
+    <p class="hero-desc">Claude / ChatGPT / Cursor … 手把手教程 + 一站式注册服务，让你不再被「墙」挡在门外</p>
+    <div class="hero-actions">
+      <a href="#tutorial" class="btn-primary">📖 查看注册教程</a>
+      <a href="#service" class="btn-secondary">🛒 代注册服务</a>
+    </div>
+  </div>
+</section>
+
+<!-- TUTORIAL -->
+<section id="tutorial">
+  <div class="section-inner">
+    <div class="section-label">// TUTORIAL</div>
+    <h2 class="section-title">Claude 注册全流程</h2>
+    <p class="section-desc">从零开始，一步一步带你完成 Claude 账号注册。整个过程大约需要 10-15 分钟。</p>
+
+    <div class="tutorial-grid">
+      <div class="tutorial-step">
+        <div class="step-number">01</div>
+        <div>
+          <div class="step-title">准备工作：科学上网环境</div>
+          <div class="step-content">
+            首先你需要一个可以访问国际网络的工具（俗称"梯子"），确保你的网络可以正常访问 Google 等国际网站。建议使用<strong>美国或日本节点</strong>，稳定性更好。
+            <div class="step-tip">
+              <strong>💡 提示：</strong>如果你还没有科学上网工具，可以在小红书搜索相关教程，或者私信我获取推荐。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-step">
+        <div class="step-number">02</div>
+        <div>
+          <div class="step-title">注册 Google 邮箱（Gmail）</div>
+          <div class="step-content">
+            Claude 注册需要使用 Google 邮箱或其他国际邮箱。访问 <a href="https://accounts.google.com" target="_blank">accounts.google.com</a>，按照提示创建一个新的 Gmail 账号。已有 Gmail 的可以跳过这步。
+            <div class="step-tip">
+              <strong>💡 提示：</strong>注册时如果遇到手机号验证，可以使用国内手机号（+86）完成验证。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-step">
+        <div class="step-number">03</div>
+        <div>
+          <div class="step-title">访问 Claude 官网并注册</div>
+          <div class="step-content">
+            打开 <a href="https://claude.ai" target="_blank">claude.ai</a>，点击「Sign up」或「Continue with Google」，使用你的 Gmail 账号授权登录。系统会要求你设置用户名。
+            <div class="step-warning">
+              <strong>⚠️ 注意：</strong>务必确认你的代理节点没有被大量人使用，否则可能触发 Anthropic 的风控。建议使用独享节点。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-step">
+        <div class="step-number">04</div>
+        <div>
+          <div class="step-title">手机号验证 — 关键一步 🔑</div>
+          <div class="step-content">
+            Claude 注册<strong>必须验证海外手机号</strong>（不支持 +86 中国大陆手机号）。这是大部分人卡住的地方。你有几个选择：<br><br>
+            ① <strong>使用接码平台</strong>：如 SMS-Activate 等，购买一个临时海外号码接收验证码（价格约 1-2 元）<br>
+            ② <strong>购买我的代注册服务</strong>：我帮你完成手机号验证，省去自己折腾的时间 👇<br>
+            ③ <strong>使用实体海外手机号</strong>：如果你有海外朋友，借一下也行
+            <div class="step-tip">
+              <strong>💡 提示：</strong>接码平台选号建议选智利（+56）、哥伦比亚（+57）等南美号码，成功率较高。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-step">
+        <div class="step-number">05</div>
+        <div>
+          <div class="step-title">验证完成，开始使用！</div>
+          <div class="step-content">
+            手机号验证通过后，你就可以正式使用 Claude 了！免费账户每天有一定的对话额度。如果需要更多额度，可以考虑升级 Pro 订阅（$20/月，需要海外信用卡）。
+            <div class="step-tip">
+              <strong>💡 提示：</strong>Claude 目前最强的模型是 Claude Opus，Pro 用户可以使用。免费用户默认使用 Sonnet 模型，日常使用完全够了。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-list" style="margin-top: 3rem;">
+      <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem;">常见问题</h3>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          注册后会被封号吗？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">正常使用一般不会。注意不要频繁切换 IP 节点，不要用同一个号注册多个账号，不要发送违反 Anthropic 使用政策的内容。保持稳定的使用环境是关键。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          免费账号和 Pro 有什么区别？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">免费账号有每日对话次数限制，高峰期可能需要排队。Pro 订阅（$20/月）提供更多对话额度、优先访问、以及使用最强模型 Opus 的权限。日常轻度使用免费版够了。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          可以用来做什么？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">Claude 擅长写作、翻译、编程、数据分析、文档处理、头脑风暴等。相比 ChatGPT，Claude 在长文本处理、中文理解和代码能力方面表现尤为出色。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="section-inner">
+    <div class="section-label">// SERVICE</div>
+    <h2 class="section-title">手机号验证 · 代注册服务</h2>
+    <p class="section-desc">嫌自己折腾太麻烦？直接交给我，快速搞定手机号验证这一步。</p>
+
+    <div class="service-card">
+      <div class="service-header">
+        <div class="service-tag">🔥 热门服务</div>
+        <div class="service-name">Claude 手机号验证</div>
+        <div class="service-price">
+          <span class="price-amount">¥9.9</span>
+          <span class="price-unit">/ 次</span>
+        </div>
+        <div class="service-desc">
+          你提供 Claude 账号（或我帮你新注册），我来完成海外手机号验证步骤。验证完成后账号完全归你所有，你自行修改密码即可。全程通常 5-10 分钟完成。
+        </div>
+      </div>
+
+      <div class="service-features">
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          提供有效海外手机号完成验证
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          验证失败全额退款
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          注册后可自行修改密码，安全无忧
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          赠送新手使用指南
+        </div>
+        <div class="feature-item">
+          <div class="feature-check">✓</div>
+          售后答疑（注册相关问题）
+        </div>
+      </div>
+
+      <div class="service-cta">
+        <a href="#about" class="btn-primary">📱 微信下单</a>
+        <a href="#about" class="btn-secondary">🐟 闲鱼下单</a>
+      </div>
+    </div>
+
+    <!-- QR CODES -->
+    <div class="qr-section">
+      <div class="qr-card">
+        <div class="qr-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/><path d="M14 20h3"/></svg>
+          替换为微信二维码
+        </div>
+        <div class="qr-label">微信扫码添加</div>
+        <div class="qr-hint">备注「Claude」优先通过</div>
+      </div>
+      <div class="qr-card">
+        <div class="qr-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/><path d="M14 20h3"/></svg>
+          替换为闲鱼二维码
+        </div>
+        <div class="qr-label">闲鱼搜索下单</div>
+        <div class="qr-hint">搜索「Claude注册」找到我</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE TOOLS -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-label">// MORE TOOLS</div>
+    <h2 class="section-title">更多 AI 工具教程</h2>
+    <p class="section-desc">持续更新中，关注小红书「狗狗go」获取最新内容。</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon">🤖</div>
+        <h3>ChatGPT 注册教程</h3>
+        <p>OpenAI 旗下最知名的 AI 助手，注册流程和常见问题全解析。</p>
+        <span class="tool-badge">即将上线</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">⚡</div>
+        <h3>Cursor 安装指南</h3>
+        <p>AI 编程神器，让你用自然语言写代码。零基础也能用。</p>
+        <span class="tool-badge">即将上线</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🎨</div>
+        <h3>Midjourney 入门</h3>
+        <p>AI 绘画工具，输入文字就能生成惊艳的图片作品。</p>
+        <span class="tool-badge">即将上线</span>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon">🔧</div>
+        <h3>Claude Code 教程</h3>
+        <p>Anthropic 官方命令行工具，直接用 AI 写项目代码。</p>
+        <span class="tool-badge">即将上线</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">// ABOUT</div>
+    <h2 class="section-title">关于我</h2>
+    <p class="section-desc"></p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi，我是<strong>狗狗go</strong>，一个喜欢折腾 AI 工具的技术爱好者 🐶</p>
+        <p>白天做咨询顾问，晚上研究各种 AI 产品和 Web3 工具。我发现国内很多人想用 Claude、ChatGPT 这些好工具，但被注册流程卡住了——科学上网、海外手机号、海外信用卡，每一步都是门槛。</p>
+        <p>所以我开始在小红书写教程，<strong>把复杂的注册流程拆解成任何人都能看懂的步骤</strong>。同时提供代注册服务，帮那些不想折腾的朋友快速搞定。</p>
+        <p>如果你觉得这些内容有帮助，欢迎关注我的小红书，也欢迎推荐给需要的朋友 ❤️</p>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">已帮助用户</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">注册成功率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">10min</div>
+            <div class="stat-label">平均完成时间</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24h</div>
+            <div class="stat-label">售后响应</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-contact">
+        <h3>📬 联系方式</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📕</div>
+          <div class="contact-info">
+            <div class="contact-label">小红书</div>
+            <div class="contact-value">狗狗go</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-info">
+            <div class="contact-label">微信</div>
+            <div class="contact-value">扫描上方二维码添加</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🐟</div>
+          <div class="contact-info">
+            <div class="contact-label">闲鱼</div>
+            <div class="contact-value">搜索「Claude注册」</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-info">
+            <div class="contact-label">邮箱</div>
+            <div class="contact-value"><a href="mailto:your-email@example.com">your-email@example.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-text">
+      © 2026 狗狗go · 本站内容仅供学习参考 · <a href="#">小红书 @狗狗go</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// FAQ accordion
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  
+  // Open clicked if it was closed
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.tutorial-step, .tool-card, .service-card, .qr-card, .stat-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
